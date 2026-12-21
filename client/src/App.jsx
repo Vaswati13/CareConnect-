@@ -4,9 +4,10 @@ import {
   BrowserRouter,
   Navigate,
   Route,
-  Routes
+  Routes,
+  useNavigate
 } from "react-router-dom";
-import { Cross, HeartPulse, ShieldCheck } from "lucide-react";
+import { ArrowLeft, Cross, HeartPulse, ShieldCheck } from "lucide-react";
 import { authApi } from "./services/api";
 import { getApiErrorMessage } from "./utils/formatters";
 import PortalLayout from "./components/layout/PortalLayout";
@@ -49,6 +50,7 @@ import DoctorReferrals from "./pages/doctor/DoctorReferrals";
 import DoctorProfile from "./pages/doctor/DoctorProfile";
 import DoctorSettings from "./pages/doctor/DoctorSettings";
 function AuthScreen({ onAuthenticated }) {
+  const navigate = useNavigate();
   const [isLogin, setIsLogin] = useState(true);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
@@ -187,6 +189,15 @@ function AuthScreen({ onAuthenticated }) {
 
       <div className="cc-auth-right">
         <div className="cc-auth-card">
+          <button
+            type="button"
+            className="cc-auth-back-button"
+            onClick={() => navigate("/portals")}
+          >
+            <ArrowLeft size={16} />
+            Back to Login Portal
+          </button>
+
           <h2>{isLogin ? "Welcome back" : "Create patient account"}</h2>
 
           <p className="cc-auth-subtitle">

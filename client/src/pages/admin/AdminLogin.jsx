@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { ShieldCheck, Lock, Mail, Eye, EyeOff, HeartPulse } from "lucide-react";
+import { ArrowLeft, ShieldCheck, Lock, Mail, Eye, EyeOff, HeartPulse } from "lucide-react";
 import "./adminTheme.css";
 import "./AdminLogin.css";
 import { adminAuthApi } from "../../services/api";
@@ -93,6 +93,15 @@ function AdminLogin() {
 
       <div className="admin-login-form-panel">
         <form className="admin-login-card" onSubmit={handleLogin}>
+          <button
+            type="button"
+            className="admin-login-back-button"
+            onClick={() => navigate("/portals")}
+          >
+            <ArrowLeft size={16} />
+            Back to Login Portal
+          </button>
+
           <div className="admin-mobile-brand">
             <span className="admin-mobile-brand-badge">
               <HeartPulse size={22} />
