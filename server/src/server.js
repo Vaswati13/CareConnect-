@@ -1,6 +1,7 @@
 import dotenv from "dotenv";
 dotenv.config();
-
+import path from "path";
+import { fileURLToPath } from "url";
 import express from "express";
 import cors from "cors";
 import connectDB from "./config/db.js";
@@ -19,12 +20,11 @@ import { ensureSampleHospitalsSeeded } from "./controllers/hospitalController.js
 import { normalizeLegacyAppointmentDoctors } from "./controllers/doctorController.js";
 import adminRoutes from "./routes/adminRoutes.js";
 const app = express();
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
+const clientDistPath = path.resolve(__dirname, "../../client/dist");
 
-
-app.get("/", (req, res) => {
-  res.send("Welcome to CareConnect API!");
-});
 app.use(cors());
 app.use(express.json());
 app.use("/api/patients", patientRoutes);
@@ -39,6 +39,19 @@ app.use("/api/ai", aiRoutes);
 app.use("/api/hospitals", hospitalRoutes);
 app.use("/api/support", supportRoutes);
 app.use("/api/admin", adminRoutes);
+// Serve React frontend
+app.use(express.static(clientDistPath));
+
+// Handle React routes
+app.get("/{*splat}", (req, res) => {
+  if (req.path.startsWith("/api")) {
+    return res.status(404).json({
+      message: "API route not found"
+    });
+  }
+
+  res.sendFile(path.join(clientDistPath, "index.html"));
+});
 
 const startServer = async () => {
   try {
