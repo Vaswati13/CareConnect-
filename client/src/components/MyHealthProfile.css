@@ -1,0 +1,169 @@
+
+.health-profile-page {
+  padding: 25px;
+  width: 100%;
+  color: #243047;
+}
+
+.health-profile-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.health-profile-header h2 {
+  font-size: 25px;
+  margin: 0 0 7px;
+  color: #243047;
+}
+
+.health-profile-header p {
+  color: #788397;
+  margin: 0;
+  font-size: 14px;
+}
+
+.profile-card {
+  background: #ffffff;
+  border: 1px solid #e5eaf1;
+  border-radius: 12px;
+  padding: 25px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+}
+
+.profile-card-heading {
+  margin-bottom: 25px;
+}
+
+.profile-card-heading h3 {
+  font-size: 19px;
+  margin: 0 0 7px;
+}
+
+.profile-card-heading p {
+  color: #8490a3;
+  font-size: 13px;
+  margin: 0;
+}
+
+.profile-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.profile-field {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.profile-field label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #45536a;
+}
+
+.profile-field input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  border: 1px solid #dce2eb;
+  border-radius: 7px;
+  outline: none;
+  font-size: 14px;
+  color: #26354b;
+  background: #ffffff;
+}
+
+.profile-field input:focus {
+  border-color: #4776e6;
+}
+
+.profile-field input:disabled {
+  background: #f5f7fa;
+  color: #69778b;
+  cursor: not-allowed;
+}
+
+.profile-edit-btn,
+.profile-save-btn,
+.profile-cancel-btn {
+  padding: 11px 20px;
+  border: none;
+  border-radius: 7px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.profile-edit-btn,
+.profile-save-btn {
+  background: #4169e1;
+  color: white;
+}
+
+.profile-edit-btn:hover,
+.profile-save-btn:hover {
+  background: #3155c5;
+}
+
+.profile-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.profile-cancel-btn {
+  background: #edf0f5;
+  color: #43516a;
+}
+
+.profile-cancel-btn:hover {
+  background: #dfe4ed;
+}
+
+.profile-save-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.profile-success,
+.profile-error {
+  padding: 12px 15px;
+  border-radius: 7px;
+  margin-bottom: 18px;
+  font-size: 14px;
+}
+
+.profile-success {
+  background: #e8f7ed;
+  color: #247542;
+}
+
+.profile-error {
+  background: #fff0f0;
+  color: #c62828;
+}
+
+@media (max-width: 650px) {
+  .health-profile-page {
+    padding: 15px;
+  }
+
+  .health-profile-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .profile-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-card {
+    padding: 18px;
+  }
+}

@@ -1,0 +1,684 @@
+.role-page {
+  min-height: 100vh;
+  min-height: 100svh;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 14% 18%, rgba(16, 148, 119, 0.11), transparent 40%),
+    radial-gradient(ellipse at 86% 20%, rgba(6, 78, 70, 0.13), transparent 42%),
+    radial-gradient(ellipse at 50% 95%, rgba(6, 182, 212, 0.08), transparent 44%),
+    linear-gradient(155deg, #f6f7fe 0%, #f7fbfa 52%, #eef7f5 100%);
+  color: #0f172a;
+  display: flex;
+  flex-direction: column;
+  font-family: inherit;
+}
+
+/* Animated Background Layers */
+.role-bg-grid {
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  opacity: 0.45;
+  background-image:
+    linear-gradient(rgba(15, 23, 42, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(15, 23, 42, 0.03) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(circle at 50% 42%, black 35%, transparent 85%);
+  pointer-events: none;
+}
+
+.role-bg-orbit {
+  position: absolute;
+  z-index: -2;
+  width: 680px;
+  height: 680px;
+  top: -260px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  border: 1px dashed rgba(10, 147, 138, 0.16);
+  box-shadow:
+    0 0 0 46px rgba(13, 148, 136, 0.025),
+    0 0 0 96px rgba(16, 148, 119, 0.02);
+  animation: role-orbit-spin 42s linear infinite;
+  pointer-events: none;
+}
+
+.role-background-shape {
+  position: absolute;
+  z-index: -2;
+  border-radius: 50%;
+  filter: blur(40px);
+  pointer-events: none;
+}
+
+.shape-one {
+  width: 360px;
+  height: 360px;
+  background: rgba(16, 148, 119, 0.16);
+  top: -110px;
+  left: -90px;
+  animation: role-float-one 14s ease-in-out infinite alternate;
+}
+
+.shape-two {
+  width: 380px;
+  height: 380px;
+  background: rgba(6, 78, 70, 0.16);
+  top: 12%;
+  right: -120px;
+  animation: role-float-two 16s ease-in-out infinite alternate;
+}
+
+.shape-three {
+  width: 300px;
+  height: 300px;
+  background: rgba(6, 182, 212, 0.14);
+  bottom: -120px;
+  left: 36%;
+  animation: role-float-one 18s ease-in-out infinite alternate-reverse;
+}
+
+/* Header */
+.role-header {
+  width: 100%;
+  padding: 22px 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  z-index: 2;
+  animation: role-rise-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.role-brand {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  text-decoration: none;
+  color: #0f172a;
+}
+
+.role-logo {
+  width: 48px;
+  height: 48px;
+  border-radius: 15px;
+  display: grid;
+  place-items: center;
+  color: #ffffff;
+  background: linear-gradient(135deg, #08745d 0%, #0a938a 48%, #22b8a7 100%);
+  background-size: 200% 200%;
+  box-shadow:
+    0 10px 24px rgba(8, 116, 93, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  animation:
+    role-gradient-flow 6s ease infinite,
+    role-logo-bob 4.2s ease-in-out infinite;
+}
+
+.role-brand strong {
+  display: block;
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.role-brand small {
+  display: block;
+  color: #64748b;
+  font-size: 12px;
+  margin-top: 2px;
+}
+
+.role-secure {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
+  backdrop-filter: blur(10px);
+  color: #1e293b;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.role-secure svg {
+  color: #0d9488;
+}
+
+.role-live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #10b981;
+  box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55);
+  animation: role-pulse-dot 2s ease-out infinite;
+}
+
+/* Main Hero */
+.role-main {
+  width: min(1060px, 92%);
+  margin: auto;
+  padding: 28px 0 46px;
+  position: relative;
+  z-index: 2;
+}
+
+.role-intro {
+  text-align: center;
+  margin-bottom: 38px;
+  animation: role-rise-in 0.65s 0.08s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.role-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #075548;
+  background: linear-gradient(135deg, rgba(226, 245, 235, 0.95), rgba(223, 244, 239, 0.95));
+  border: 1px solid rgba(16, 148, 119, 0.18);
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.95px;
+  box-shadow: 0 6px 16px rgba(8, 116, 93, 0.08);
+}
+
+.role-eyebrow-spark {
+  color: #0d9488;
+  animation: role-sparkle 2.8s ease-in-out infinite;
+}
+
+.role-intro h1 {
+  font-size: clamp(34px, 5vw, 54px);
+  line-height: 1.12;
+  margin: 20px 0 14px;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  color: #0f172a;
+}
+
+.role-intro h1 span {
+  background: linear-gradient(100deg, #08745d 0%, #0a938a 48%, #22b8a7 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: role-gradient-flow 5s ease infinite;
+}
+
+.role-intro p {
+  color: #475569;
+  font-size: 15px;
+  line-height: 1.7;
+  max-width: 580px;
+  margin: auto;
+}
+
+/* Portal Cards Grid */
+.role-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+}
+
+.role-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border-radius: 26px;
+  overflow: hidden;
+  transition:
+    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.role-card:hover {
+  transform: translateY(-8px);
+}
+
+/* Patient entry uses the same navy, violet, and cyan palette as the patient dashboard. */
+.role-card.patient-card {
+  background: linear-gradient(160deg, #ffffff 0%, #f5f3ff 65%, #ecfeff 100%);
+  border: 1px solid #ddd6fe;
+  box-shadow:
+    0 16px 40px rgba(15, 23, 42, 0.06),
+    0 12px 32px rgba(91, 33, 182, 0.11);
+  animation: role-rise-in 0.7s 0.16s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.role-card.patient-card:hover {
+  box-shadow:
+    0 24px 54px rgba(91, 33, 182, 0.2),
+    0 8px 24px rgba(6, 182, 212, 0.14);
+}
+
+/* Doctor Card — Doctor Dashboard Theme (Dark Teal Green + White Combination) */
+.role-card.doctor-card {
+  background: linear-gradient(160deg, #ffffff 0%, #f8fcfb 65%, #e4f3ee 100%);
+  border: 1px solid #cce3dc;
+  box-shadow:
+    0 16px 40px rgba(4, 47, 43, 0.07),
+    0 12px 32px rgba(6, 78, 70, 0.11);
+  animation: role-rise-in 0.7s 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.role-card.doctor-card:hover {
+  box-shadow:
+    0 24px 54px rgba(4, 47, 43, 0.2),
+    0 8px 24px rgba(13, 148, 136, 0.15);
+}
+
+/* Top Gradient Card Banners */
+.role-card-banner {
+  position: relative;
+  overflow: hidden;
+  padding: 26px 30px 24px;
+  color: #ffffff;
+}
+
+.role-card-banner::after {
+  content: "";
+  position: absolute;
+  top: -120%;
+  left: -60%;
+  width: 65%;
+  height: 300%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.14),
+    transparent
+  );
+  transform: rotate(22deg);
+  transition: left 0.65s ease;
+  pointer-events: none;
+}
+
+.role-card:hover .role-card-banner::after {
+  left: 135%;
+}
+
+.patient-banner {
+  background:
+    radial-gradient(ellipse at 88% 12%, rgba(34, 211, 238, 0.24), transparent 42%),
+    radial-gradient(ellipse at 12% 95%, rgba(124, 58, 237, 0.34), transparent 48%),
+    linear-gradient(148deg, #0b1226 0%, #161f42 52%, #2e1a6b 100%);
+}
+
+.doctor-banner {
+  background:
+    radial-gradient(ellipse at 88% 12%, rgba(45, 212, 191, 0.22), transparent 42%),
+    radial-gradient(ellipse at 12% 95%, rgba(6, 78, 70, 0.38), transparent 48%),
+    linear-gradient(148deg, #032622 0%, #05443d 52%, #0a786c 100%);
+}
+
+.role-card-banner-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.role-card-icon {
+  width: 58px;
+  height: 58px;
+  border-radius: 17px;
+  display: grid;
+  place-items: center;
+  color: #ffffff;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.role-card:hover .role-card-icon {
+  transform: scale(1.06) rotate(-3deg);
+}
+
+.patient-icon {
+  background: linear-gradient(135deg, #7c3aed 0%, #6366f1 55%, #06b6d4 100%);
+  box-shadow:
+    0 10px 24px rgba(91, 33, 182, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.32);
+}
+
+.doctor-icon {
+  background: linear-gradient(135deg, #0d9488 0%, #14b8a6 60%, #2dd4bf 100%);
+  box-shadow:
+    0 10px 24px rgba(3, 38, 34, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.role-portal-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  backdrop-filter: blur(8px);
+}
+
+.patient-chip {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(165, 243, 252, 0.3);
+  color: #ecfeff;
+}
+
+.patient-chip .role-chip-dot {
+  background: #22d3ee;
+}
+
+.doctor-chip {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(153, 246, 228, 0.3);
+  color: #ccfbf1;
+}
+
+.doctor-chip .role-chip-dot {
+  background: #2dd4bf;
+}
+
+.role-chip-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  animation: role-pulse-dot 2.2s ease-out infinite;
+}
+
+.role-card-label {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 1.3px;
+  color: rgba(226, 232, 240, 0.8);
+}
+
+.role-card-banner h2 {
+  font-size: 25px;
+  font-weight: 800;
+  color: #ffffff;
+  margin: 8px 0 0;
+  letter-spacing: -0.02em;
+}
+
+/* Card Body */
+.role-card-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 24px 30px 30px;
+}
+
+.role-card-body p {
+  color: #475569;
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 0;
+  min-height: 72px;
+}
+
+.role-features {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  margin: 22px 0 26px;
+  font-size: 13.5px;
+  font-weight: 500;
+}
+
+.role-features span {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.88);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.role-card:hover .role-features span {
+  transform: translateX(3px);
+}
+
+.patient-card .role-features span {
+  color: #1e1b4b;
+  border: 1px solid #e9e4fc;
+}
+
+.patient-card .role-features svg {
+  color: #7c3aed;
+  flex-shrink: 0;
+}
+
+.doctor-card .role-features span {
+  color: #0f2f2b;
+  border: 1px solid #d4e6e1;
+}
+
+.doctor-card .role-features svg {
+  color: #08685e;
+  flex-shrink: 0;
+}
+
+.role-button {
+  margin-top: auto;
+  min-height: 52px;
+  width: 100%;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 14.5px;
+  font-weight: 700;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, filter 0.22s ease;
+}
+
+.role-btn-arrow {
+  transition: transform 0.22s ease;
+}
+
+.role-button:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.04);
+}
+
+.role-button:hover .role-btn-arrow {
+  transform: translateX(5px);
+}
+
+.patient-button {
+  background: linear-gradient(135deg, #22d3ee 0%, #6366f1 55%, #7c3aed 100%);
+  box-shadow: 0 10px 24px rgba(124, 58, 237, 0.28);
+}
+
+.patient-button:hover {
+  box-shadow: 0 14px 30px rgba(124, 58, 237, 0.36);
+}
+
+.doctor-button {
+  background: linear-gradient(130deg, #042f2b 0%, #064e46 48%, #0a7b6f 100%);
+  box-shadow: 0 10px 24px rgba(6, 78, 70, 0.26);
+}
+
+.doctor-button:hover {
+  box-shadow: 0 14px 30px rgba(6, 78, 70, 0.35);
+}
+
+/* Admin & Footer */
+.role-admin {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 32px;
+  font-size: 13.5px;
+  color: #475569;
+  animation: role-rise-in 0.7s 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.role-admin svg {
+  color: #0d9488;
+}
+
+.role-admin a {
+  color: #08745d;
+  font-weight: 700;
+  text-decoration: none;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: rgba(226, 245, 235, 0.7);
+  transition: background 0.18s ease, color 0.18s ease;
+}
+
+.role-admin a:hover {
+  background: #e2f5eb;
+  color: #075548;
+}
+
+.role-footer {
+  text-align: center;
+  padding: 18px 20px 24px;
+  color: #64748b;
+  font-size: 12px;
+  position: relative;
+  z-index: 2;
+}
+
+/* Animations */
+@keyframes role-rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes role-gradient-flow {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes role-float-one {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  100% {
+    transform: translate(28px, 24px) scale(1.08);
+  }
+}
+
+@keyframes role-float-two {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  100% {
+    transform: translate(-30px, -22px) scale(1.07);
+  }
+}
+
+@keyframes role-orbit-spin {
+  to {
+    transform: translateX(-50%) rotate(360deg);
+  }
+}
+
+@keyframes role-logo-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+@keyframes role-pulse-dot {
+  0% {
+    box-shadow: 0 0 0 0 rgba(45, 212, 191, 0.55);
+  }
+  70% {
+    box-shadow: 0 0 0 7px rgba(45, 212, 191, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(45, 212, 191, 0);
+  }
+}
+
+@keyframes role-sparkle {
+  0%,
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 0.85;
+  }
+  50% {
+    transform: scale(1.18) rotate(12deg);
+    opacity: 1;
+  }
+}
+
+@media (max-width: 780px) {
+  .role-cards {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .role-card-banner {
+    padding: 22px 24px 20px;
+  }
+
+  .role-card-body {
+    padding: 20px 24px 24px;
+  }
+}
+
+@media (max-width: 650px) {
+  .role-header {
+    padding: 18px 5%;
+  }
+
+  .role-secure {
+    display: none;
+  }
+
+  .role-main {
+    padding: 22px 0 36px;
+  }
+
+  .role-intro {
+    margin-bottom: 26px;
+  }
+
+  .role-admin {
+    flex-wrap: wrap;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .role-page *,
+  .role-bg-orbit,
+  .role-background-shape {
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -1,0 +1,121 @@
+.medical-reports {
+  width: 100%;
+}
+
+.medical-reports h2 {
+  color: #183b56;
+  font-size: 25px;
+  margin-bottom: 8px;
+}
+
+.medical-reports > p {
+  color: #718096;
+  margin-bottom: 25px;
+}
+
+.report-upload-card {
+  background: #ffffff;
+  padding: 25px;
+  border: 1px solid #e5eaf0;
+  border-radius: 14px;
+  margin-bottom: 30px;
+}
+
+.report-upload-card h3,
+.report-list-section h3 {
+  color: #183b56;
+  margin-bottom: 18px;
+}
+
+.report-upload-card input {
+  display: block;
+  width: 100%;
+  padding: 15px;
+  border: 1px dashed #168b91;
+  border-radius: 8px;
+  margin-bottom: 12px;
+  box-sizing: border-box;
+}
+
+.report-upload-card p {
+  color: #718096;
+  font-size: 13px;
+  margin-bottom: 18px;
+}
+
+.report-upload-card button {
+  background: #168b91;
+  color: white;
+  padding: 12px 25px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.report-upload-card button:hover {
+  background: #116d73;
+}
+
+.report-upload-card button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.report-success {
+  background: #dcfce7;
+  color: #15803d;
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 15px;
+}
+
+.report-error {
+  background: #fee2e2;
+  color: #b91c1c;
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 15px;
+}
+
+.report-list {
+  display: grid;
+  gap: 15px;
+}
+
+.report-card {
+  background: white;
+  border: 1px solid #e5eaf0;
+  border-radius: 12px;
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+
+.report-card h4 {
+  color: #183b56;
+  margin-bottom: 10px;
+}
+
+.report-card p {
+  color: #718096;
+  font-size: 13px;
+  margin: 6px 0;
+}
+
+.report-label {
+  background: #dcfce7;
+  color: #15803d;
+  padding: 7px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+}
+
+@media (max-width: 600px) {
+  .report-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

@@ -1,0 +1,112 @@
+
+.health-records {
+  width: 100%;
+}
+
+.health-records h2 {
+  color: #183b56;
+  font-size: 25px;
+  margin-bottom: 8px;
+}
+
+.health-records > p {
+  color: #718096;
+  margin-bottom: 25px;
+}
+
+.health-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  background: #ffffff;
+  padding: 25px;
+  border: 1px solid #e5eaf0;
+  border-radius: 14px;
+  margin-bottom: 20px;
+}
+
+.health-field {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.health-field label {
+  color: #183b56;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.health-field input,
+.health-field select,
+.health-field textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #dce3e9;
+  border-radius: 8px;
+  font-size: 14px;
+  font-family: inherit;
+  box-sizing: border-box;
+  outline: none;
+}
+
+.health-field textarea {
+  min-height: 95px;
+  resize: vertical;
+}
+
+.health-field input:focus,
+.health-field select:focus,
+.health-field textarea:focus {
+  border-color: #168b91;
+}
+
+.health-field.full-width {
+  grid-column: 1 / -1;
+}
+
+.health-records form > button {
+  background: #168b91;
+  color: white;
+  padding: 13px 25px;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.health-records form > button:hover {
+  background: #116d73;
+}
+
+.health-records form > button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.health-success {
+  background: #dcfce7;
+  color: #15803d !important;
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 15px;
+}
+
+.health-error {
+  background: #fee2e2;
+  color: #b91c1c !important;
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 15px;
+}
+
+@media (max-width: 650px) {
+  .health-form-grid {
+    grid-template-columns: 1fr;
+    padding: 18px;
+  }
+
+  .health-field.full-width {
+    grid-column: auto;
+  }
+}

@@ -1,0 +1,319 @@
+
+.doctor-settings-page {
+  padding: 0 0 24px;
+  color: #252b45;
+}
+
+.doctor-settings-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.doctor-settings-header h1 {
+  font-size: 27px;
+  margin: 0 0 7px;
+}
+
+.doctor-settings-header p {
+  color: #81869a;
+  margin: 0;
+}
+
+.doctor-settings-header-icon,
+.doctor-settings-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #eef0ff;
+  color: #6474d8;
+  border-radius: 11px;
+}
+
+.doctor-settings-header-icon {
+  width: 48px;
+  height: 48px;
+}
+
+.doctor-settings-card {
+  background: white;
+  border: 1px solid #eceefa;
+  border-radius: 15px;
+  padding: 27px;
+  box-shadow: 0 4px 15px rgba(50, 60, 120, 0.04);
+}
+
+.doctor-settings-section-title {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 20px;
+}
+
+.doctor-settings-icon {
+  width: 43px;
+  height: 43px;
+  flex-shrink: 0;
+}
+
+.doctor-settings-section-title h3 {
+  margin: 0 0 5px;
+  font-size: 16px;
+}
+
+.doctor-settings-section-title p {
+  margin: 0;
+  color: #9297a9;
+  font-size: 12px;
+}
+
+.doctor-settings-availability {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #f8f9ff;
+  padding: 17px;
+  border-radius: 11px;
+}
+
+.doctor-settings-availability strong {
+  font-size: 14px;
+}
+
+.doctor-settings-availability p {
+  margin: 5px 0 0;
+  color: #85899c;
+  font-size: 12px;
+}
+
+.doctor-settings-switch {
+  position: relative;
+  width: 48px;
+  height: 25px;
+  flex-shrink: 0;
+}
+
+.doctor-settings-switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.doctor-settings-slider {
+  position: absolute;
+  inset: 0;
+  background: #c9ccda;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: 0.25s;
+}
+
+.doctor-settings-slider::before {
+  content: "";
+  position: absolute;
+  width: 19px;
+  height: 19px;
+  left: 3px;
+  top: 3px;
+  background: white;
+  border-radius: 50%;
+  transition: 0.25s;
+}
+
+.doctor-settings-switch input:checked + .doctor-settings-slider {
+  background: #6474d8;
+}
+
+.doctor-settings-switch input:checked + .doctor-settings-slider::before {
+  transform: translateX(23px);
+}
+
+.doctor-settings-divider {
+  height: 1px;
+  background: #eff0f6;
+  margin: 27px 0;
+}
+
+.doctor-settings-days {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 11px;
+}
+
+.doctor-settings-day {
+  padding: 10px 15px;
+  border: 1px solid #e5e7f1;
+  border-radius: 9px;
+  color: #707790;
+  font-size: 12px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.doctor-settings-day input {
+  margin-right: 7px;
+  accent-color: #6474d8;
+}
+
+.doctor-settings-day.selected {
+  background: #eef0ff;
+  border-color: #6474d8;
+  color: #5367c8;
+}
+
+.doctor-settings-add-slot {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 17px;
+}
+
+.doctor-settings-add-slot input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 14px;
+  border: 1px solid #e5e7f1;
+  border-radius: 9px;
+  outline: none;
+  font-size: 13px;
+}
+
+.doctor-settings-add-slot input:focus {
+  border-color: #6474d8;
+}
+
+.doctor-settings-add-slot button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border: none;
+  background: #eef0ff;
+  color: #6474d8;
+  border-radius: 9px;
+  padding: 10px 15px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.doctor-settings-slots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.doctor-settings-slot {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  background: #f8f9ff;
+  border: 1px solid #eceefa;
+  padding: 10px 12px;
+  border-radius: 9px;
+  font-size: 12px;
+}
+
+.doctor-settings-slot span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #555e7a;
+}
+
+.doctor-settings-slot span svg {
+  color: #6474d8;
+}
+
+.doctor-settings-slot button {
+  display: flex;
+  border: none;
+  background: transparent;
+  color: #d34e4e;
+  cursor: pointer;
+}
+
+.doctor-settings-empty {
+  color: #9297a9;
+  font-size: 13px;
+}
+
+.doctor-settings-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 28px;
+}
+
+.doctor-settings-save-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 20px;
+  background: #6474d8;
+  color: white;
+  border: none;
+  border-radius: 9px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.doctor-settings-save-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.doctor-settings-error,
+.doctor-settings-success {
+  padding: 13px;
+  border-radius: 9px;
+  margin-bottom: 17px;
+  font-size: 13px;
+}
+
+.doctor-settings-error {
+  background: #fff0f0;
+  color: #c03939;
+}
+
+.doctor-settings-success {
+  background: #e7f8ef;
+  color: #248451;
+}
+
+.doctor-settings-loading {
+  min-height: 300px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: #6474d8;
+}
+
+.doctor-settings-spinner {
+  animation: doctorSettingsSpin 1s linear infinite;
+}
+
+@keyframes doctorSettingsSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 768px) {
+  .doctor-settings-page {
+    padding: 0 0 20px;
+  }
+
+  .doctor-settings-card {
+    padding: 19px;
+  }
+
+  .doctor-settings-add-slot {
+    flex-direction: column;
+  }
+
+  .doctor-settings-add-slot button {
+    padding: 12px;
+  }
+}

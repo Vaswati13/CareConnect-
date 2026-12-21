@@ -1,0 +1,169 @@
+
+/* Voice input */
+
+.voice-controls {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.voice-controls select {
+  padding: 10px;
+  border: 1px solid #d8e0e8;
+  border-radius: 8px;
+  background: white;
+}
+
+.mic-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 18px;
+  background: #168b91;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.mic-button.listening {
+  background: #dc2626;
+}
+
+.speech-status,
+.voice-note {
+  display: block;
+  margin-top: 10px;
+  color: #64748b;
+  line-height: 1.5;
+}
+
+/* Selected symptoms */
+
+.selected-symptoms {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.symptom-chip {
+  padding: 7px 12px;
+  background: #e0f2f1;
+  color: #087f86;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.edit-symptoms-btn {
+  background: none;
+  border: none;
+  color: #087f86;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 10px 0;
+}
+
+/* Symptom popup */
+
+.symptom-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(0, 0, 0, 0.55);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.symptom-modal {
+  width: 100%;
+  max-width: 550px;
+  max-height: 80vh;
+  overflow-y: auto;
+  background: white;
+  padding: 25px;
+  border-radius: 15px;
+}
+
+.symptom-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 20px;
+}
+
+.symptom-modal-header h3 {
+  color: #183b56;
+  margin-top: 0;
+}
+
+.symptom-modal-header button {
+  border: none;
+  background: #f1f5f9;
+  padding: 8px;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.symptom-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.symptom-option {
+  padding: 10px 15px;
+  border: 1px solid #d8e0e8;
+  background: white;
+  border-radius: 25px;
+  cursor: pointer;
+}
+
+.symptom-option.selected {
+  background: #d9f3f0;
+  border-color: #168b91;
+  color: #087f86;
+  font-weight: bold;
+}
+
+.symptom-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.symptom-modal-actions button {
+  padding: 11px 16px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  background: #e2e8f0;
+}
+
+.symptom-modal-actions button:last-child {
+  background: #168b91;
+  color: white;
+}
+
+.book-submit-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+@media (max-width: 650px) {
+  .symptom-modal {
+    padding: 18px;
+  }
+
+  .voice-controls {
+    justify-content: space-between;
+  }
+}

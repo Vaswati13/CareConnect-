@@ -1,0 +1,417 @@
+.doctor-login-page {
+  min-height: 100vh;
+  min-height: 100svh;
+  width: 100%;
+  display: flex;
+  overflow-x: hidden;
+  background: #f6fbfa;
+}
+
+/* Left Panel: Dark Teal Green Gradient with Doctor Visual */
+.doctor-login-left {
+  width: 47%;
+  min-height: 100vh;
+  min-height: 100svh;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(28px, 4vw, 52px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+  color: #ffffff;
+  background:
+    radial-gradient(ellipse at 85% 15%, rgba(45, 212, 191, 0.22), transparent 40%),
+    radial-gradient(ellipse at 12% 92%, rgba(6, 78, 70, 0.45), transparent 46%),
+    linear-gradient(148deg, #021f1c 0%, #043832 48%, #076359 100%);
+  box-sizing: border-box;
+}
+
+.doctor-login-left::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 0.28;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: linear-gradient(135deg, black, transparent 80%);
+  pointer-events: none;
+}
+
+.doctor-login-left::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 420px;
+  height: 420px;
+  right: -190px;
+  top: 18%;
+  border-radius: 50%;
+  border: 1px solid rgba(153, 246, 228, 0.14);
+  box-shadow:
+    0 0 0 26px rgba(153, 246, 228, 0.03),
+    0 0 0 58px rgba(153, 246, 228, 0.02);
+  pointer-events: none;
+}
+
+.doctor-login-brand-row {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.doctor-login-left .doctor-login-logo {
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  color: #ffffff;
+  background: linear-gradient(135deg, #0d9488 0%, #2dd4bf 100%);
+  box-shadow:
+    0 10px 24px rgba(2, 31, 28, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.doctor-login-brand-row > div strong {
+  display: block;
+  font-size: 19px;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.2;
+}
+
+.doctor-login-brand-row > div span {
+  display: block;
+  font-size: 12px;
+  color: rgba(204, 251, 241, 0.8);
+}
+
+.doctor-login-hero-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  max-width: 500px;
+  margin: auto 0;
+}
+
+.doctor-login-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(153, 246, 228, 0.28);
+  color: #ccfbf1;
+  font-size: 12px;
+  font-weight: 600;
+  backdrop-filter: blur(8px);
+}
+
+.doctor-login-hero-content h1 {
+  margin: 0;
+  font-size: clamp(28px, 3vw, 40px);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  color: #ffffff;
+}
+
+.doctor-login-hero-accent {
+  color: #5eead4;
+}
+
+.doctor-login-hero-content p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: rgba(226, 248, 243, 0.86);
+}
+
+.doctor-login-visual-frame {
+  position: relative;
+  width: 100%;
+  max-width: 390px;
+  margin-top: 6px;
+  border-radius: 22px;
+  overflow: hidden;
+  border: 1px solid rgba(153, 246, 228, 0.28);
+  background: rgba(3, 38, 34, 0.55);
+  box-shadow: 0 22px 48px rgba(2, 24, 21, 0.42);
+}
+
+.doctor-login-illustration {
+  display: block;
+  width: 100%;
+  height: 310px;
+  object-fit: cover;
+  object-position: center 15%;
+}
+
+.doctor-login-visual-badge {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 13px;
+  border-radius: 12px;
+  background: rgba(2, 31, 28, 0.78);
+  border: 1px solid rgba(153, 246, 228, 0.26);
+  backdrop-filter: blur(10px);
+  color: #e6fffb;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.doctor-login-visual-badge svg {
+  color: #2dd4bf;
+  flex-shrink: 0;
+}
+
+.doctor-login-left-footer {
+  margin: 0;
+  font-size: 12px;
+  color: rgba(204, 251, 241, 0.72);
+}
+
+/* Right Panel: Login Form */
+.doctor-login-right {
+  flex: 1;
+  min-width: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  padding: 28px clamp(20px, 4vw, 48px);
+  box-sizing: border-box;
+  background:
+    radial-gradient(ellipse at 88% 12%, rgba(13, 148, 136, 0.09), transparent 36%),
+    radial-gradient(ellipse at 14% 90%, rgba(6, 78, 70, 0.06), transparent 36%),
+    linear-gradient(160deg, #f7fbfa 0%, #ffffff 56%, #eef8f5 100%);
+}
+
+.doctor-login-top-nav {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  margin-bottom: 16px;
+}
+
+.doctor-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 13px;
+  border-radius: 10px;
+  border: 1px solid var(--doctor-line, #d4e6e1);
+  background: #ffffff;
+  color: #466660;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: 0 3px 10px rgba(4, 47, 43, 0.04);
+  transition: all 0.18s ease;
+}
+
+.doctor-back-link:hover {
+  background: var(--doctor-sage-100, #ebf5f2);
+  border-color: var(--doctor-mint-200, #bfe7de);
+  color: var(--doctor-emerald-900, #064e46);
+}
+
+.doctor-login-card-wrap {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 0 24px;
+}
+
+.doctor-login-card {
+  width: 100%;
+  max-width: 440px;
+  background: #ffffff;
+  padding: 36px;
+  border-radius: 22px;
+  border: 1px solid var(--doctor-line, #d4e6e1);
+  box-shadow: 0 20px 54px rgba(4, 47, 43, 0.09);
+  box-sizing: border-box;
+}
+
+.doctor-login-icon {
+  width: 54px;
+  height: 54px;
+  margin: 0 auto 16px;
+  display: grid;
+  place-items: center;
+  border-radius: 16px;
+  color: var(--doctor-emerald-800, #08685e);
+  background: var(--doctor-mint-100, #dff4ef);
+  border: 1px solid var(--doctor-mint-200, #bfe7de);
+}
+
+.doctor-login-card h1 {
+  text-align: center;
+  color: var(--doctor-ink, #0f2f2b);
+  font-size: 26px;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  margin: 0 0 7px;
+}
+
+.doctor-login-subtitle {
+  text-align: center;
+  color: var(--doctor-muted, #5e7873);
+  font-size: 13.5px;
+  margin: 0 0 26px;
+}
+
+.doctor-login-card form label {
+  display: block;
+  color: #2f514a;
+  font-size: 13px;
+  font-weight: 600;
+  margin: 16px 0 7px;
+}
+
+.doctor-login-card form input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px 14px;
+  border: 1px solid var(--doctor-line, #d4e6e1);
+  border-radius: 11px;
+  outline: none;
+  font-size: 14px;
+  color: var(--doctor-ink, #0f2f2b);
+  background: #fafefd;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+}
+
+.doctor-login-card form input:focus {
+  background: #ffffff;
+  border-color: var(--doctor-emerald-600, #0f9688);
+  box-shadow: var(--doctor-focus-ring);
+}
+
+.doctor-password-field {
+  position: relative;
+}
+
+.doctor-password-field input {
+  padding-right: 45px !important;
+}
+
+.doctor-password-toggle {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: none;
+  background: transparent;
+  color: #5e7873;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.doctor-login-button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 24px;
+  border: none;
+  border-radius: 11px;
+  background: var(--doctor-gradient);
+  color: #ffffff;
+  font-size: 14.5px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(6, 78, 70, 0.22);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+}
+
+.doctor-login-button:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 14px 28px rgba(6, 78, 70, 0.28);
+}
+
+.doctor-login-button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.doctor-login-error {
+  margin-top: 14px;
+  padding: 11px 13px;
+  border-radius: 10px;
+  border: 1px solid #f0d7d1;
+  background: #fff7f5;
+  color: #a34f45;
+  font-size: 13px;
+}
+
+.doctor-login-security {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin-top: 24px;
+  color: var(--doctor-emerald-800, #08685e);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.doctor-contact-admin {
+  text-align: center;
+  color: var(--doctor-muted, #5e7873);
+  font-size: 12px;
+  margin: 14px 0 0;
+}
+
+@media (max-width: 980px) {
+  .doctor-login-page {
+    flex-direction: column;
+  }
+
+  .doctor-login-left {
+    width: 100%;
+    min-height: auto;
+    padding: 28px 22px;
+  }
+
+  .doctor-login-hero-content {
+    max-width: 100%;
+  }
+
+  .doctor-login-visual-frame {
+    max-width: 420px;
+  }
+
+  .doctor-login-illustration {
+    height: 260px;
+  }
+
+  .doctor-login-right {
+    min-height: auto;
+    padding: 22px 18px 36px;
+  }
+}
+
+@media (max-width: 520px) {
+  .doctor-login-card {
+    padding: 26px 20px;
+  }
+
+  .doctor-login-illustration {
+    height: 220px;
+  }
+}
