@@ -73,6 +73,15 @@ const VOICE_LANGUAGES = [
 const GENDER_OPTIONS = ["Female", "Male", "Other", "Prefer not to say"];
 
 const WAVE_BAR_COUNT = 16;
+const DEMO_HOSPITAL_NAME = "SUM Ultimate Medicare";
+const DEMO_DEPARTMENT_NAME = "General Medicine";
+
+function filterDemoHospitals(hospitals) {
+  return hospitals.filter(
+    (hospital) =>
+      hospital.name?.trim().toLowerCase() === DEMO_HOSPITAL_NAME.toLowerCase()
+  );
+}
 
 function getTomorrowIsoDate() {
   const tomorrow = new Date();
@@ -194,7 +203,7 @@ function BookAppointmentPage() {
       }
 
       if (hospitalsRes.status === "fulfilled") {
-        setHospitals(hospitalsRes.value.data.hospitals || []);
+        setHospitals(filterDemoHospitals(hospitalsRes.value.data.hospitals || []));
       } else {
         setError(
           getApiErrorMessage(
@@ -234,7 +243,7 @@ function BookAppointmentPage() {
         }
 
         if (hospitalsRes.status === "fulfilled") {
-          setHospitals(hospitalsRes.value.data.hospitals || []);
+          setHospitals(filterDemoHospitals(hospitalsRes.value.data.hospitals || []));
         } else {
           setError(
             getApiErrorMessage(
@@ -321,7 +330,10 @@ function BookAppointmentPage() {
 
   const availableDepartments = useMemo(() => {
     if (!selectedHospital) return [];
-    return selectedHospital.departments || [];
+    return (selectedHospital.departments || []).filter(
+      (department) =>
+        department.trim().toLowerCase() === DEMO_DEPARTMENT_NAME.toLowerCase()
+    );
   }, [selectedHospital]);
 
   const supportedConsultationModes = useMemo(() => {
@@ -1348,12 +1360,11 @@ function BookAppointmentPage() {
               <div style={{ flex: 1 }}>
                 <h3>Select Hospital</h3>
                 <p>
-                  Choose from hospitals currently registered in the CareConnect
-                  database.
+                  Choose the hospital enabled for this project demonstration.
                 </p>
               </div>
               <span className="cc-badge cc-badge-neutral">
-                {hospitals.length} Registered
+                {hospitals.length} Available
               </span>
             </div>
 
@@ -1452,9 +1463,9 @@ function BookAppointmentPage() {
               <div className="cc-alert cc-alert-info">
                 <Info size={17} />
                 <span>
-                  No departments are currently configured for{" "}
-                  <strong>{selectedHospital.name}</strong>. Please choose another
-                  hospital.
+                  No demo departments are currently configured for{" "}
+                  <strong>{selectedHospital.name}</strong>. Please contact
+                  support for assistance.
                 </span>
               </div>
             ) : (

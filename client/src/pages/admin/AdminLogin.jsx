@@ -93,23 +93,25 @@ function AdminLogin() {
 
       <div className="admin-login-form-panel">
         <form className="admin-login-card" onSubmit={handleLogin}>
-          <button
-            type="button"
-            className="admin-login-back-button"
-            onClick={() => navigate("/portals")}
-          >
-            <ArrowLeft size={16} />
-            Back to Login Portal
-          </button>
+          <div className="admin-login-heading">
+            <button
+              type="button"
+              className="admin-login-back-button"
+              onClick={() => navigate("/portals")}
+            >
+              <ArrowLeft size={16} />
+              Back to Login Portal
+            </button>
 
-          <div className="admin-mobile-brand">
-            <span className="admin-mobile-brand-badge">
-              <HeartPulse size={22} />
-            </span>
-            <strong>CareConnect</strong>
+            <div className="admin-mobile-brand">
+              <span className="admin-mobile-brand-badge">
+                <HeartPulse size={22} />
+              </span>
+              <strong>CareConnect</strong>
+            </div>
+
+            <span className="admin-login-label">ADMINISTRATOR ACCESS</span>
           </div>
-
-          <span className="admin-login-label">ADMINISTRATOR ACCESS</span>
 
           <h2>Welcome Back</h2>
 

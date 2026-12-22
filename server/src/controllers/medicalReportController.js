@@ -8,12 +8,39 @@ const __dirname = path.dirname(__filename);
 const uploadsRoot = path.resolve(__dirname, "../../uploads/medical-reports");
 
 function resolveSafeReportPath(fileName) {
-  const cleanName = path.basename(fileName || "");
+  const cleanName = path.basename(
+    String(fileName || "").replace(/[\\/]/g, path.sep)
+  );
   const resolved = path.resolve(uploadsRoot, cleanName);
-  if (!resolved.startsWith(uploadsRoot)) {
+  const relativePath = path.relative(uploadsRoot, resolved);
+  if (
+    relativePath === ".." ||
+    relativePath.startsWith(`..${path.sep}`) ||
+    path.isAbsolute(relativePath)
+  ) {
     return null;
   }
   return resolved;
+}
+
+function getSafeOriginalName(originalName) {
+  const fileName = path.basename(
+    String(originalName || "").replace(/[\\/]/g, path.sep)
+  );
+  return fileName.replace(/[\r\n]/g, "").trim() || "medical-report";
+}
+
+function encodeFilename(filename) {
+  return encodeURIComponent(filename).replace(
+    /['()*]/g,
+    (character) =>
+      `%${character.charCodeAt(0).toString(16).toUpperCase()}`
+  );
+}
+
+function getContentDisposition(disposition, filename) {
+  const fallbackName = filename.replace(/[^\x20-\x7E"\\]/g, "_");
+  return `${disposition}; filename="${fallbackName}"; filename*=UTF-8''${encodeFilename(filename)}`;
 }
 
 // Upload Medical Report
@@ -95,16 +122,33 @@ export const downloadReport = async (req, res) => {
       });
     }
 
-    if (req.query.inline === "true") {
-      res.setHeader("Content-Type", report.mimeType);
-      res.setHeader(
-        "Content-Disposition",
-        `inline; filename="${encodeURIComponent(report.originalName)}"`
-      );
-      return fs.createReadStream(filePath).pipe(res);
-    }
+    const isInline = req.query.inline === "true";
+    const originalName = getSafeOriginalName(report.originalName);
+    const disposition = isInline ? "inline" : "attachment";
 
-    return res.download(filePath, report.originalName);
+    return res.sendFile(
+      filePath,
+      {
+        headers: {
+          "Content-Type": report.mimeType || "application/octet-stream",
+          "Content-Disposition": getContentDisposition(disposition, originalName)
+        }
+      },
+      (error) => {
+        if (!error) return;
+        console.error("Download Report Error:", error.message);
+
+        if (!res.headersSent) {
+          const isMissing = error.code === "ENOENT" || error.statusCode === 404;
+          res.status(isMissing ? 404 : 500).json({
+            success: false,
+            message: isMissing
+              ? "Report file is missing on server storage."
+              : "Unable to download medical report."
+          });
+        }
+      }
+    );
   } catch (error) {
     console.error("Download Report Error:", error.message);
     return res.status(500).json({

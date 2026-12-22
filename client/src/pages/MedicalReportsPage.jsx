@@ -27,6 +27,22 @@ import "./MedicalReportsPage.css";
 const ALLOWED_TYPES = ["application/pdf", "image/jpeg", "image/png"];
 const MAX_SIZE_BYTES = 5 * 1024 * 1024;
 
+async function getReportErrorMessage(error, fallback) {
+  const responseData = error?.response?.data;
+  if (typeof Blob !== "undefined" && responseData instanceof Blob) {
+    const responseText = await responseData.text();
+    if (responseText) {
+      try {
+        const payload = JSON.parse(responseText);
+        if (payload.message) return payload.message;
+      } catch (parseError) {
+        if (!(parseError instanceof SyntaxError)) throw parseError;
+      }
+    }
+  }
+  return getApiErrorMessage(error, fallback);
+}
+
 function MedicalReportsPage() {
   const [reports, setReports] = useState([]);
   const [selectedFile, setSelectedFile] = useState(null);
@@ -144,9 +160,11 @@ function MedicalReportsPage() {
       document.body.appendChild(link);
       link.click();
       link.remove();
-      URL.revokeObjectURL(blobUrl);
+      setTimeout(() => URL.revokeObjectURL(blobUrl), 1000);
     } catch (err) {
-      setError(getApiErrorMessage(err, "Unable to download medical report."));
+      setError(
+        await getReportErrorMessage(err, "Unable to download medical report.")
+      );
     } finally {
       setBusyId("");
     }
@@ -165,8 +183,11 @@ function MedicalReportsPage() {
         new Blob([response.data], { type: report.mimeType })
       );
       setPreviewUrl(url);
-    } catch {
+    } catch (err) {
       setPreviewUrl("");
+      setError(
+        await getReportErrorMessage(err, "Unable to preview medical report.")
+      );
     } finally {
       setPreviewLoading(false);
     }

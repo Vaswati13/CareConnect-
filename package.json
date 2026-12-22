@@ -1,0 +1,11 @@
+{
+  "name": "careconnect",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev:frontend": "npm run dev --prefix frontEnd",
+    "dev:backend": "npm run dev --prefix backEnd",
+    "build": "npm run build --prefix frontEnd",
+    "start": "npm start --prefix backEnd"
+  }
+}
